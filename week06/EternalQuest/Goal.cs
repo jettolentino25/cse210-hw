@@ -23,6 +23,19 @@ public abstract class Goal
 
     public abstract int RecordEvent();
     public abstract bool IsComplete();
+    public abstract string GetStringRepresentation();
+
+    protected string SaveGoalData(string goalType, params string[] progress)
+    {
+        string[] fields = new string[4 + progress.Length];
+        fields[0] = goalType;
+        fields[1] = _name;
+        fields[2] = _description;
+        fields[3] = _points.ToString();
+        System.Array.Copy(progress, 0, fields, 4, progress.Length);
+
+        return System.Text.Json.JsonSerializer.Serialize(fields);
+    }
 
     public virtual string GetDetailsString()
     {

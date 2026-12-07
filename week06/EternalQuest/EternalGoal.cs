@@ -14,4 +14,8 @@ public class EternalGoal : Goal
     {
         return false;
     }
+    public override string GetStringRepresentation()
+    {
+        return SaveGoalData("EternalGoal");
+    }
 }

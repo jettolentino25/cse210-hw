@@ -5,10 +5,12 @@ public class ChecklistGoal : Goal
     private int _completedCount;
 
     public ChecklistGoal(string name, string description, int points,
-        int target, int bonus) : base(name, description, points)
+    int target, int bonus, int completedCount = 0)
+    : base(name, description, points)
     {
         _target = target;
         _bonus = bonus;
+        _completedCount = completedCount;
     }
 
     public override int RecordEvent()

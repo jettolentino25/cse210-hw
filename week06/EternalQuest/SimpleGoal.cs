@@ -2,10 +2,9 @@ public class SimpleGoal : Goal
 {
     private bool _isComplete;
 
-    public SimpleGoal(string name, string description, int points)
-        : base(name, description, points)
+    public override string GetStringRepresentation()
     {
-        _isComplete = false;
+        return SaveGoalData("SimpleGoal", _isComplete.ToString());
     }
 
     public override int RecordEvent()
