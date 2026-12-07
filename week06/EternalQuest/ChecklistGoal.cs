@@ -33,4 +33,12 @@ public class ChecklistGoal : Goal
     {
         return $"{base.GetDetailsString()} — Completed {_completedCount}/{_target} times";
     }
+    public override string GetStringRepresentation()
+    {
+        return SaveGoalData(
+            "ChecklistGoal",
+            _target.ToString(),
+            _bonus.ToString(),
+            _completedCount.ToString());
+    }
 }
