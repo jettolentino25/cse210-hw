@@ -1,17 +1,20 @@
 using System;
+using System.Collections.Generic;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Square square = new Square("Red", 4);
-        Console.WriteLine(square.GetColor());
-        Console.WriteLine(square.GetArea());
+        List<Shape> shapes = new List<Shape>
+        {
+            new Square("Red", 4),
+            new Rectangle("Blue", 3, 5),
+            new Circle("Green", 2)
+        };
 
-        Rectangle rectangle = new Rectangle("Blue", 3, 5);
-        Console.WriteLine($"{rectangle.GetColor()}: {rectangle.GetArea():F2}");
-
-        Circle circle = new Circle("Green", 2);
-        Console.WriteLine($"{circle.GetColor()}: {circle.GetArea():F2}");
+        foreach (Shape shape in shapes)
+        {
+            Console.WriteLine($"{shape.GetColor()}: {shape.GetArea():F2}");
+        }
     }
 }
