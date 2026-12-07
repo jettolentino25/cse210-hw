@@ -9,6 +9,7 @@ public class SimpleGoal : Goal
     }
 
     public override int RecordEvent()
+
     {
         if (_isComplete)
         {
