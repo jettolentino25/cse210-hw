@@ -10,5 +10,6 @@ class Program
         Console.WriteLine($"Points earned: {goal.RecordEvent()}");
         Console.WriteLine(goal.GetDetailsString());
         Console.WriteLine($"Points earned on a second attempt: {goal.RecordEvent()}");
+        Console.WriteLine($"Points earned on a second attempt: {goal.RecordEvent()}");
     }
 }
