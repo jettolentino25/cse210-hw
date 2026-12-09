@@ -1,12 +1,20 @@
 using System;
+using System.Collections.Generic;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Activity run = new Running(new DateTime(2022, 11, 3), 30, 4.8);
-        Console.WriteLine(run.GetSummary());
-        Activity ride = new Cycling(new DateTime(2022, 11, 4), 45, 20.0);
-        Console.WriteLine(ride.GetSummary());
+        List<Activity> activities = new List<Activity>
+        {
+            new Running(new DateTime(2022, 11, 3), 30, 4.8),
+            new Cycling(new DateTime(2022, 11, 4), 45, 20.0),
+            new Swimming(new DateTime(2022, 11, 5), 30, 20)
+        };
+
+        foreach (Activity activity in activities)
+        {
+            Console.WriteLine(activity.GetSummary());
+        }
     }
 }
